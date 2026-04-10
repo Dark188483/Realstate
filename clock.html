@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+        .clock {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .time {
+            font-size: 2em;
+            margin: 10px 0;
+        }
+        .timezone {
+            font-size: 1.2em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock">
+        <div class="time" id="timeDisplay">00:00:00</div>
+        <div class="timezone" id="timezoneDisplay">UTC</div>
+    </div>
+    <script>
+        const timezones = [
+            { name: 'UTC', offset: 0 },
+            { name: 'PST', offset: -8 },
+            { name: 'CST', offset: -6 },
+            { name: 'EST', offset: -5 },
+            { name: 'GMT', offset: 0 },
+            { name: 'CET', offset: 1 },
+            { name: 'IST', offset: 5.5 },
+        ];
+
+        function updateClocks() {
+            const now = new Date();
+            timezones.forEach(tz => {
+                const offsetTime = new Date(now.getTime() + tz.offset * 60 * 60 * 1000);
+                const timeString = offsetTime.toUTCString().substr(17, 8); // HH:MM:SS
+                document.getElementById('timeDisplay').textContent = timeString;
+                document.getElementById('timezoneDisplay').textContent = tz.name;
+            });
+        }
+
+        setInterval(updateClocks, 1000);
+        updateClocks();
+    </script>
+</body>
+</html>
